@@ -1,0 +1,21 @@
+### Get all cars
+GET https://localhost:61341/api/cars
+Accept: application/json
+
+### Check insurance validity for a car (example: carId=1, date=2024-06-01)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=2024-06-01
+Accept: application/json
+
+### Post an insurance claim for a car (example: carId=1)
+POST https://localhost:61341/api/cars/1/claims
+Content-Type: application/json
+
+{
+  "claimDate": "2025-08-30",
+  "description": "Broken car",
+  "amount": 12000
+}
+
+### Get the history of a car returning a chronological timeline (at minimum, policy periods and claims)
+GET https://localhost:61341/api/cars/1/history
+Accept: application/json
